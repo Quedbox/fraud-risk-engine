@@ -1,0 +1,11 @@
+{
+  "params": {
+    "learning_rate": 0.04156358986844473,
+    "max_depth": 4,
+    "min_child_weight": 21
+  },
+  "ap": 0.13773159315964353,
+  "parent_run_id": "b09a1a6afa2b45b19cc845a28da3bbf1",
+  "timeout_seconds": 600,
+  "completed_trials": 8
+}

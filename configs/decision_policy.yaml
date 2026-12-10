@@ -1,0 +1,8 @@
+# Условные единицы: это сценарий, а не оценка реальных банковских потерь.
+false_negative_cost: 100.0
+false_positive_cost: 5.0
+review_cost: 0.25
+review_effectiveness: 0.8
+max_review_rate: 0.05
+review_threshold: 0.02
+high_risk_threshold: 0.2

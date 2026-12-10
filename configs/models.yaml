@@ -1,0 +1,24 @@
+catboost:
+  depth: 6
+  learning_rate: 0.06
+  loss_function: Logloss
+  eval_metric: PRAUC
+  early_stopping_rounds: 60
+xgboost:
+  max_depth: 5
+  learning_rate: 0.06
+  tree_method: hist
+  subsample: 0.8
+  colsample_bytree: 0.8
+lightgbm:
+  num_leaves: 31
+  learning_rate: 0.06
+  min_child_samples: 80
+pytorch:
+  hidden_dims: [128, 64]
+  dropout: 0.2
+  batch_size: 2048
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  patience: 5
+  loss: bce

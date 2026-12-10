@@ -1,27 +1,27 @@
-"""
-Модуль, создающий единый инструмент препроцессинга
-"""
+"""Преобразователи обучаются только на train и сохраняются вместе с моделью."""
 
-from sklearn.impute import SimpleImputer
-from sklearn.preprocessing import OneHotEncoder, MinMaxScaler
-from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-RANDOM_STATE = 42
-# sparse_output оставил по умолчанию True, тк это выходит в экономию оперативки без видимых минусов(Для Log. Reg. проблем нет)
 
-def make_preprocessor(numeric_cols:list | tuple, cat_cols:list | tuple) -> ColumnTransformer:
-    numeric_pipeline = Pipeline([
-        ('imputer', SimpleImputer(strategy='median')),
-        ('scaler', MinMaxScaler())
-    ])
-
-    cat_pipeline = Pipeline([
-        ('imputer', SimpleImputer(strategy='most_frequent')),
-        ('encoder', OneHotEncoder(handle_unknown='ignore'))
-    ])
-
-    return ColumnTransformer([
-        ('numeric', numeric_pipeline, numeric_cols),
-        ('cat', cat_pipeline, cat_cols)
-    ])
+def make_preprocessor(numeric_cols: list | tuple, cat_cols: list | tuple) -> ColumnTransformer:
+    numeric_pipeline = Pipeline(
+        [
+            ("imputer", SimpleImputer(strategy="median", keep_empty_features=True)),
+            ("scaler", StandardScaler()),
+        ]
+    )
+    cat_pipeline = Pipeline(
+        [
+            ("imputer", SimpleImputer(strategy="constant", fill_value="unknown")),
+            ("encoder", OneHotEncoder(handle_unknown="ignore", sparse_output=True)),
+        ]
+    )
+    return ColumnTransformer(
+        [
+            ("numeric", numeric_pipeline, list(numeric_cols)),
+            ("cat", cat_pipeline, list(cat_cols)),
+        ]
+    )

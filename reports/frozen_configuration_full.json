@@ -1,0 +1,143 @@
+{
+  "source_run_id": "b1c16a7c296447269000495f1562a7a6",
+  "final_run_id": "596a3ba77d6147af9fada5bfde8e6a2f",
+  "calibration": "platt",
+  "policy": {
+    "review_threshold": 0.0418610156592681,
+    "high_risk_threshold": 0.09418099266597507,
+    "false_negative_cost": 100.0,
+    "false_positive_cost": 5.0,
+    "review_cost": 0.25,
+    "review_effectiveness": 0.8,
+    "max_review_rate": 0.05
+  },
+  "operating_thresholds": {
+    "001": 0.37866079171598993,
+    "01": 0.1559173766720652,
+    "05": 0.05520404045663555
+  },
+  "configuration": {
+    "model": "catboost",
+    "feature_set": "conservative",
+    "groups": [
+      "missing",
+      "address",
+      "velocity",
+      "contact"
+    ],
+    "sentinel_strategy": "nan",
+    "imbalance": "undersample",
+    "mode": "full",
+    "train_rows": 794989,
+    "selection_rows": 43267,
+    "seed": 42,
+    "dataset_id": "BAF_Base_7bf10a37ce07e72e14c1b09e5efee3d27261baff4facc7da767b0474dcf9b809",
+    "iterations": 600,
+    "epochs": 30,
+    "params": {},
+    "split": "train:0-5; selection:40% month6; calibration_fit:20%; calibration_select:20%; policy:20%",
+    "effective_train_rows": 89661
+  },
+  "business_policies": {
+    "allow_all": {
+      "review_threshold": 1.0000000000000002,
+      "high_risk_threshold": 1.0000000000000002,
+      "false_negative_cost": 100.0,
+      "false_positive_cost": 5.0,
+      "review_cost": 0.25,
+      "review_effectiveness": 0.8,
+      "max_review_rate": 0.05
+    },
+    "single_0.5": {
+      "review_threshold": 0.5,
+      "high_risk_threshold": 0.5,
+      "false_negative_cost": 100.0,
+      "false_positive_cost": 5.0,
+      "review_cost": 0.25,
+      "review_effectiveness": 0.8,
+      "max_review_rate": 0.05
+    },
+    "fixed_validation_fpr_1pct": {
+      "review_threshold": 0.1559173766720652,
+      "high_risk_threshold": 0.1559173766720652,
+      "false_negative_cost": 100.0,
+      "false_positive_cost": 5.0,
+      "review_cost": 0.25,
+      "review_effectiveness": 0.8,
+      "max_review_rate": 0.05
+    },
+    "review_capacity": {
+      "review_threshold": 0.05990894787565386,
+      "high_risk_threshold": 1.0000000000000002,
+      "false_negative_cost": 100.0,
+      "false_positive_cost": 5.0,
+      "review_cost": 0.25,
+      "review_effectiveness": 0.8,
+      "max_review_rate": 0.05
+    },
+    "cost_sensitive": {
+      "review_threshold": 0.0418610156592681,
+      "high_risk_threshold": 0.09418099266597507,
+      "false_negative_cost": 100.0,
+      "false_positive_cost": 5.0,
+      "review_cost": 0.25,
+      "review_effectiveness": 0.8,
+      "max_review_rate": 0.05
+    },
+    "fn_cost_50": {
+      "review_threshold": 0.05450375514551276,
+      "high_risk_threshold": 0.18675493175561117,
+      "false_negative_cost": 50.0,
+      "false_positive_cost": 5.0,
+      "review_cost": 0.25,
+      "review_effectiveness": 0.8,
+      "max_review_rate": 0.05
+    },
+    "fn_cost_200": {
+      "review_threshold": 0.017505245408159186,
+      "high_risk_threshold": 0.0254661831793473,
+      "false_negative_cost": 200.0,
+      "false_positive_cost": 5.0,
+      "review_cost": 0.25,
+      "review_effectiveness": 0.8,
+      "max_review_rate": 0.05
+    },
+    "capacity_0.01": {
+      "review_threshold": 0.04687942405079466,
+      "high_risk_threshold": 0.05450375514551276,
+      "false_negative_cost": 100.0,
+      "false_positive_cost": 5.0,
+      "review_cost": 0.25,
+      "review_effectiveness": 0.8,
+      "max_review_rate": 0.01
+    },
+    "capacity_0.10": {
+      "review_threshold": 0.0254661831793473,
+      "high_risk_threshold": 0.09418099266597507,
+      "false_negative_cost": 100.0,
+      "false_positive_cost": 5.0,
+      "review_cost": 0.25,
+      "review_effectiveness": 0.8,
+      "max_review_rate": 0.1
+    },
+    "review_effectiveness_0.50": {
+      "review_threshold": 0.030335934543117057,
+      "high_risk_threshold": 0.05450375514551276,
+      "false_negative_cost": 100.0,
+      "false_positive_cost": 5.0,
+      "review_cost": 0.25,
+      "review_effectiveness": 0.5,
+      "max_review_rate": 0.05
+    },
+    "review_effectiveness_0.95": {
+      "review_threshold": 0.04687942405079466,
+      "high_risk_threshold": 0.12508735403649587,
+      "false_negative_cost": 100.0,
+      "false_positive_cost": 5.0,
+      "review_cost": 0.25,
+      "review_effectiveness": 0.95,
+      "max_review_rate": 0.05
+    }
+  },
+  "note": "Зафиксировано до вычисления итоговых test-метрик"
+}

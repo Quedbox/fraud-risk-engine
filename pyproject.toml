@@ -1,18 +1,37 @@
 [project]
 name = "fraud-risk-engine"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.2.0"
+description = "Временной скоринг банковских заявок на синтетических данных Feedzai BAF"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.14"
 dependencies = [
-    "catboost>=1.2.10",
-    "jupyterlab>=4.6.4",
-    "matplotlib>=3.11.2",
-    "numpy>=2.4.6",
-    "pandas>=3.0.6",
-    "scikit-learn>=1.9.1",
-    "xgboost>=3.2.0",
+    "catboost>=1.2.7",
+    "fastapi>=0.115",
+    "httpx>=0.28",
+    "joblib>=1.4",
+    "lightgbm>=4.5",
+    "matplotlib>=3.9",
+    "mlflow>=3.0,<4",
+    "numpy>=2.0",
+    "optuna>=4.0",
+    "pandas>=2.2",
+    "psycopg[binary]>=3.2",
+    "pydantic>=2.10",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "scikit-learn>=1.6",
+    "shap>=0.46",
+    "sqlalchemy>=2.0",
+    "torch>=2.5",
+    "uvicorn>=0.34",
+    "xgboost>=2.1",
 ]
+
+[dependency-groups]
+dev = ["ipykernel>=6.29", "nbclient>=0.10", "nbconvert>=7.16", "nbformat>=5.10", "pytest>=8.3", "ruff>=0.11", "mypy>=1.15", "pandas-stubs>=2.2", "types-PyYAML>=6.0"]
+
+[project.scripts]
+fraud-risk = "fraud_risk.cli:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -20,3 +39,31 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/fraud_risk"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["notebooks", "reports/archive", "a"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: реальные PostgreSQL и MLflow, запуск по запросу"]
+addopts = "-ra"
+
+[tool.mypy]
+files = ["src/fraud_risk/decisioning.py", "src/fraud_risk/evaluate.py", "src/fraud_risk/config.py"]
+check_untyped_defs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+# Linux по умолчанию использует CPU wheel: CI и локальный Docker не требуют CUDA.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

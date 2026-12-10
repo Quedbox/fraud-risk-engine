@@ -1,0 +1,8 @@
+{
+  "reference_month": 6,
+  "current_month": 7,
+  "score_psi": 0.000941129788664656,
+  "reference_mean": 0.013643292534788928,
+  "current_mean": 0.013049950922043186,
+  "note": "Месяц 6 содержит разные validation-роли; это диагностика распределения score"
+}

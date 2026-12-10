@@ -1,0 +1,119 @@
+{
+  "model": "catboost",
+  "model_version": "full-596a3ba77d61",
+  "source_run_id": "b1c16a7c296447269000495f1562a7a6",
+  "final_run_id": "596a3ba77d6147af9fada5bfde8e6a2f",
+  "mode": "full",
+  "dataset_id": "BAF_Base_7bf10a37ce07e72e14c1b09e5efee3d27261baff4facc7da767b0474dcf9b809",
+  "feature_set": "conservative",
+  "imbalance_strategy": "undersample",
+  "calibration": "platt",
+  "calibration_comparison": [
+    {
+      "method": "none",
+      "brier": 0.0265995561411342,
+      "log_loss": 0.11006266479498443
+    },
+    {
+      "method": "platt",
+      "brier": 0.012254388938277268,
+      "log_loss": 0.05480166988667251
+    },
+    {
+      "method": "isotonic",
+      "brier": 0.012320923773356408,
+      "log_loss": 0.055235490098214345
+    }
+  ],
+  "test_month": 7,
+  "test_rows": 96843,
+  "test_metrics": {
+    "roc_auc": 0.8869458950587519,
+    "ap": 0.1822757407077394,
+    "log_loss": 0.0573714271210294,
+    "brier": 0.013137852682610515,
+    "precision_at_k": 0.2755417956656347,
+    "recall_at_k": 0.1869747899159664,
+    "k_count": 969,
+    "precision": 0.2674933569530558,
+    "recall": 0.211484593837535,
+    "f1": 0.23621431364880718,
+    "fpr": 0.00866740030393544,
+    "tn": 94588,
+    "fp": 827,
+    "fn": 1126,
+    "tp": 302,
+    "fixed_recall_fpr_001": 0.03711484593837535,
+    "actual_fpr_at_001": 0.0006393124770738354,
+    "fixed_recall_fpr_01": 0.211484593837535,
+    "actual_fpr_at_01": 0.00866740030393544,
+    "fixed_recall_fpr_05": 0.5154061624649859,
+    "actual_fpr_at_05": 0.04493004244615627
+  },
+  "test_policy_metrics": {
+    "review_rate": 0.044515349586444035,
+    "high_risk_rate": 0.026073128672180746,
+    "allow_rate": 0.9294115217413752,
+    "expected_missed_fraud": 671.2,
+    "false_high_risk": 2017.0,
+    "simulated_cost": 78282.75,
+    "cost_per_application": 0.8083470152721415,
+    "expected_fraud_detection": 0.5299719887955181,
+    "review_capacity_exceeded": 0.0
+  },
+  "selection_metrics": {
+    "roc_auc": 0.8839174569016005,
+    "ap": 0.1412664085395139,
+    "log_loss": 0.10723558731367987,
+    "brier": 0.025487521814365467,
+    "precision_at_k": 0.24942263279445728,
+    "recall_at_k": 0.18620689655172415,
+    "k_count": 433,
+    "precision": 0.17616580310880828,
+    "recall": 0.29310344827586204,
+    "f1": 0.22006472491909385,
+    "fpr": 0.018623937030009138,
+    "tn": 41892,
+    "fp": 795,
+    "fn": 410,
+    "tp": 170,
+    "oracle_recall_fpr_001": 0.029310344827586206,
+    "oracle_threshold_fpr_001": 0.8318514509044811,
+    "oracle_recall_fpr_01": 0.21551724137931033,
+    "oracle_threshold_fpr_01": 0.5996838498070709,
+    "oracle_recall_fpr_05": 0.4879310344827586,
+    "oracle_threshold_fpr_05": 0.31931302375363085,
+    "training_time": 10.594399749999866,
+    "inference_time": 0.025445875013247132,
+    "train_rows": 794989,
+    "evaluation_rows": 43267,
+    "effective_train_rows": 89661
+  },
+  "validation_policy_metrics_in_sample": {
+    "review_rate": 0.046315984099103265,
+    "high_risk_rate": 0.027780345752056946,
+    "allow_rate": 0.9259036701488398,
+    "expected_missed_fraud": 139.8,
+    "false_high_risk": 498.0,
+    "simulated_cost": 16720.5,
+    "cost_per_application": 0.7728806508274013,
+    "expected_fraud_detection": 0.5179310344827586,
+    "review_capacity_exceeded": 0.0
+  },
+  "policy": {
+    "review_threshold": 0.0418610156592681,
+    "high_risk_threshold": 0.09418099266597507,
+    "false_negative_cost": 100.0,
+    "false_positive_cost": 5.0,
+    "review_cost": 0.25,
+    "review_effectiveness": 0.8,
+    "max_review_rate": 0.05
+  },
+  "operating_thresholds": {
+    "001": 0.37866079171598993,
+    "01": 0.1559173766720652,
+    "05": 0.05520404045663555
+  },
+  "test_caveat": "Месяц 7 уже затрагивался в исходном EDA; это не полностью слепой holdout.",
+  "registry_version": "1"
+}

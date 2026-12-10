@@ -1,0 +1,18 @@
+dataset: BAF_Base
+source: postgres
+csv_path: data/raw/Base.csv
+feature_set: conservative
+groups: [missing, address, velocity, contact]
+tracking_uri: http://127.0.0.1:5000
+registered_model: fraud-risk-engine
+quick:
+  train_rows: 80000
+  iterations: 120
+  epochs: 8
+  trials: 2
+full:
+  train_rows: null
+  iterations: 600
+  epochs: 30
+  trials: 8
+threads: 4

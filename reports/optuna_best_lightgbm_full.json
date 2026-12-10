@@ -1,0 +1,11 @@
+{
+  "params": {
+    "learning_rate": 0.04387430185075368,
+    "num_leaves": 25,
+    "min_child_samples": 129
+  },
+  "ap": 0.1346958525786516,
+  "parent_run_id": "91b2789e22ed4cea94dc3cf803ae6cdc",
+  "timeout_seconds": 600,
+  "completed_trials": 8
+}

@@ -1,0 +1,12 @@
+.git
+.venv
+.cache
+.env
+.env.*
+data
+artifacts
+notebooks
+reports
+a
+__pycache__
+catboost_info

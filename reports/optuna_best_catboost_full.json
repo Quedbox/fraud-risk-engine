@@ -1,0 +1,11 @@
+{
+  "params": {
+    "learning_rate": 0.09761556921965943,
+    "depth": 4,
+    "l2_leaf_reg": 1.5199348301309807
+  },
+  "ap": 0.13760905750167146,
+  "parent_run_id": "c4105b6d15e74156bec104afbe45f778",
+  "timeout_seconds": 600,
+  "completed_trials": 6
+}
